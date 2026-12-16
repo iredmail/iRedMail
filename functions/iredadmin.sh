@@ -35,7 +35,7 @@ iredadmin_install()
     ln -s ${IREDADMIN_HTTPD_ROOT} ${IREDADMIN_HTTPD_ROOT_SYMBOL_LINK} >> ${INSTALL_LOG} 2>&1
 
     ECHO_DEBUG "Set correct permission for iRedAdmin: ${IREDADMIN_HTTPD_ROOT}."
-    chown -R ${SYS_USER_IREDADMIN}:${SYS_GROUP_IREDADMIN} ${IREDADMIN_HTTPD_ROOT}
+    chown -R ${SYS_USER_ROOT}:${SYS_GROUP_ROOT} ${IREDADMIN_HTTPD_ROOT}
     chmod -R 0555 ${IREDADMIN_HTTPD_ROOT}
 
     echo 'export status_iredadmin_install="DONE"' >> ${STATUS_FILE}
@@ -53,8 +53,8 @@ iredadmin_web_config() {
         cp settings.py.pgsql.sample settings.py
     fi
 
-    chown -R ${SYS_USER_IREDADMIN}:${SYS_GROUP_IREDADMIN} settings.py
-    chmod 0400 settings.py
+    chown ${SYS_USER_ROOT}:${SYS_GROUP_IREDADMIN} settings.py
+    chmod 0440 settings.py
 
     echo 'export status_iredadmin_web_config="DONE"' >> ${STATUS_FILE}
 }
@@ -234,7 +234,7 @@ iredadmin_rc_setup()
         cp -f ${IREDADMIN_HTTPD_ROOT}/rc_scripts/systemd/rhel9.service ${_systemd_file}
         chmod 0644 ${_systemd_file}
 
-        perl -pi -e 's#^(uwsgi-socket).*#${1} = $ENV{IREDADMIN_BIND_ADDRESS}:$ENV{IREDADMIN_LISTEN_PORT}#g' ${_ini_file}
+        perl -pi -e 's#^(uwsgi-socket).*#${1} = $ENV{IREDADMIN_UWSGI_SOCKET}#g' ${_ini_file}
         perl -pi -e 's#^(chdir).*#${1} = $ENV{IREDADMIN_HTTPD_ROOT_SYMBOL_LINK}#g' ${_ini_file}
 
         _has_plugins_line="NO"
@@ -262,7 +262,7 @@ iredadmin_rc_setup()
         cp -f ${IREDADMIN_HTTPD_ROOT}/rc_scripts/systemd/debian.service ${SYSTEMD_SERVICE_DIR}/iredadmin.service
         chmod 0644 ${SYSTEMD_SERVICE_DIR}/iredadmin.service
 
-        perl -pi -e 's#^(uwsgi-socket).*#${1} = $ENV{IREDADMIN_BIND_ADDRESS}:$ENV{IREDADMIN_LISTEN_PORT}#g' ${IREDADMIN_HTTPD_ROOT}/rc_scripts/uwsgi/debian.ini
+        perl -pi -e 's#^(uwsgi-socket).*#${1} = $ENV{IREDADMIN_UWSGI_SOCKET}#g' ${IREDADMIN_HTTPD_ROOT}/rc_scripts/uwsgi/debian.ini
         perl -pi -e 's#^(chdir).*#${1} = $ENV{IREDADMIN_HTTPD_ROOT_SYMBOL_LINK}#g' ${IREDADMIN_HTTPD_ROOT}/rc_scripts/uwsgi/debian.ini
 
     elif [ X"${DISTRO}" == X'FREEBSD' ]; then
@@ -271,7 +271,7 @@ iredadmin_rc_setup()
 
         perl -pi -e 's#(.*)(/opt/www/iredadmin)(.*)#${1}$ENV{IREDADMIN_HTTPD_ROOT_SYMBOL_LINK}${3}#g' ${DIR_RC_SCRIPTS}/iredadmin
 
-        perl -pi -e 's#^(uwsgi-socket).*#${1} = $ENV{IREDADMIN_BIND_ADDRESS}:$ENV{IREDADMIN_LISTEN_PORT}#g' ${IREDADMIN_HTTPD_ROOT}/rc_scripts/uwsgi/freebsd.ini
+        perl -pi -e 's#^(uwsgi-socket).*#${1} = $ENV{IREDADMIN_UWSGI_SOCKET}#g' ${IREDADMIN_HTTPD_ROOT}/rc_scripts/uwsgi/freebsd.ini
         perl -pi -e 's#^(chdir).*#${1} = $ENV{IREDADMIN_HTTPD_ROOT_SYMBOL_LINK}#g' ${IREDADMIN_HTTPD_ROOT}/rc_scripts/uwsgi/freebsd.ini
 
         service_control enable 'iredadmin_enable' 'YES'
@@ -280,7 +280,7 @@ iredadmin_rc_setup()
         sed -i 's#/bin/sh#/bin/ksh#' ${DIR_RC_SCRIPTS}/iredadmin
         chmod 0755 ${DIR_RC_SCRIPTS}/iredadmin
 
-        perl -pi -e 's#^(uwsgi-socket).*#${1} = $ENV{IREDADMIN_BIND_ADDRESS}:$ENV{IREDADMIN_LISTEN_PORT}#g' ${IREDADMIN_HTTPD_ROOT}/rc_scripts/uwsgi/openbsd.ini
+        perl -pi -e 's#^(uwsgi-socket).*#${1} = $ENV{IREDADMIN_UWSGI_SOCKET}#g' ${IREDADMIN_HTTPD_ROOT}/rc_scripts/uwsgi/openbsd.ini
         perl -pi -e 's#^(chdir).*#${1} = $ENV{IREDADMIN_HTTPD_ROOT_SYMBOL_LINK}#g' ${IREDADMIN_HTTPD_ROOT}/rc_scripts/uwsgi/openbsd.ini
     fi
 
