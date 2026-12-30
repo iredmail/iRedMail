@@ -239,7 +239,6 @@ if [ X"${KERNEL_NAME}" == X'LINUX' ]; then
     export DISTRO_VERSION=$(awk -F'"' '/^VERSION_ID=/ {print $2}' /etc/os-release)
 
     # Debian:
-    #   - 12: bookworm
     #   - 13: trixie
     # Ubuntu:
     #   - 24.04: noble
@@ -298,8 +297,8 @@ if [ X"${KERNEL_NAME}" == X'LINUX' ]; then
         # Debian
         export DISTRO='DEBIAN'
 
-        # Supported releases: 12 (bookworm), 13 (trixie).
-        echo "${DISTRO_VERSION}" | grep -E '^(12|13)' &>/dev/null
+        # Supported release: 13 (trixie).
+        echo "${DISTRO_VERSION}" | grep -E '^13$' &>/dev/null
         if [[ $? != 0 ]]; then
             export UNSUPPORTED_RELEASE='YES'
         fi

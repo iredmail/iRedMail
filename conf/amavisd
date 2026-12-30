@@ -55,7 +55,7 @@ if [ X"${DISTRO}" == X'RHEL' ]; then
     export AMAVISD_CONF='/etc/amavisd/amavisd.conf'
 
 elif [ X"${DISTRO}" == X'DEBIAN' -o X"${DISTRO}" == X'UBUNTU' ]; then
-    # Debian 12 (bookworm), 13 (trixie)
+    # Debian 13 (trixie)
     # Ubuntu 24.04 (noble)
     export AMAVISD_BIN='/usr/sbin/amavisd'
 

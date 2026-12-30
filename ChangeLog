@@ -1,5 +1,9 @@
 iRedMail-1.8.12:
 
+* Dropped distribution release:
+    - Debian 12 (bookworm), which reached End of Life (EOL) on 2026-07-11.
+      Please use Debian 13 (trixie) instead.
+
 * Fixed issues:
     - Nginx: Fixed a security issue in Roundcube webmail configuration that
       allowed downloading arbitrary files (including PHP source code) via

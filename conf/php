@@ -41,8 +41,6 @@ if [ X"${DISTRO}" == X'RHEL' ]; then
     export PHP_FPM_PID_FILE='/run/php-fpm/php-fpm.pid'
 
 elif [ X"${DISTRO}" == X'DEBIAN' -o X"${DISTRO}" == X'UBUNTU' ]; then
-    # Debian 12
-    [[ X"${DISTRO_CODENAME}" == X'bookworm' ]] && export PHP_VERSION='8.2'
     # Debian 13
     [[ X"${DISTRO_CODENAME}" == X'trixie' ]] && export PHP_VERSION='8.4'
 

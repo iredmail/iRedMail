@@ -7,7 +7,7 @@ It supports few mainstream Linux/BSD distributions:
 - CentOS Steam 9, 10.
 - Rocky Linux 9, 10
 - AlmaLinux 9, 10
-- Debian 12, 13
+- Debian 13
 - Ubuntu 22.04, 24.04 (Recommend), 26.04
 - FreeBSD 14.x
 - OpenBSD 8.0

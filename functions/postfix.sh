@@ -150,7 +150,7 @@ postfix_config_basic()
 
     # Distro releases ship Postfix 3.6+.
     #   - Ubuntu 22.04
-    #   - Debian 12
+    #   - Debian 13
     if [[ X"${DISTRO}" == X'RHEL' ]]; then
         if [[ X"${DISTRO_VERSION}" == X'10' ]]; then
             # Postfix 3.8.5
