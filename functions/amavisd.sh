@@ -183,12 +183,12 @@ amavisd_config()
         usermod -G ${SYS_GROUP_AMAVISD} ${SYS_USER_CLAMAV} >> ${INSTALL_LOG} 2>&1
     fi
 
-    if [ X"${DISTRO}" == X'RHEL' \
-        -o X"${DISTRO}" == X'FREEBSD' \
-        -o X"${DISTRO}" == X'OPENBSD' ]; then
-        chgrp ${SYS_GROUP_AMAVISD} ${AMAVISD_CONF}
-        chmod 0640 ${AMAVISD_CONF}
-    elif [ X"${DISTRO}" == X'DEBIAN' -o X"${DISTRO}" == X'UBUNTU' ]; then
+    # Restrict access to the config file on all distributions: it contains
+    # the SQL credentials used to access the Amavisd database.
+    chgrp ${SYS_GROUP_AMAVISD} ${AMAVISD_CONF}
+    chmod 0640 ${AMAVISD_CONF}
+
+    if [ X"${DISTRO}" == X'DEBIAN' -o X"${DISTRO}" == X'UBUNTU' ]; then
         # Make sure clamav is configured to init supplementary
         # groups when it drops priviledges, and that you add the
         # clamav user to the amavis group.
