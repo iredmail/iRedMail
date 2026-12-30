@@ -9,6 +9,12 @@ iRedMail-1.8.12:
       `composer.lock`.
       Thanks to Florian Klug-Göri (florian.st.klug@) for the report.
 
+* Updated packages:
+    - iRedAPD 6.8
+    - iRedAdmin 2.9
+    - netdata v2.13.2
+    - mlmmjadmin 3.7
+
 iRedMail-1.8.11:
 
 * Updated packages:
