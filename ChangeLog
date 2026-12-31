@@ -14,7 +14,7 @@ iRedMail-1.8.12:
       Thanks to Florian Klug-Göri (florian.st.klug@) for the report.
 
 * Updated packages:
-    - iRedAPD 6.8
+    - iRedAPD 6.8. Fixed one CRITICAL SQL injection vulnerability.
     - iRedAdmin 2.9
     - netdata v2.13.2
     - mlmmjadmin 3.7
